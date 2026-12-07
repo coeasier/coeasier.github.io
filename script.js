@@ -62,6 +62,32 @@ const PROJECTS = [
     shots: []
   },
   {
+    group: "pro",
+    name: "TravelFlow",
+    kind: "Travel agency management SaaS",
+    status: "SaaS platform",
+    short: "All-in-one platform for travel agencies: CRM, quotes, bookings, group trips, finances and invoicing.",
+    summary: "A management platform for travel agencies: clients and leads, quotes, travel files, travellers and documents, bookings, group trips (Umrah, Hajj, tours), multi-currency finances, invoicing, tasks and reports.",
+    card: "assets/travelflow/01-login.jpg",
+    bg: "assets/blur/travelflow-login.jpg",
+    need: "Travel agencies juggle clients, suppliers, bookings and payments across spreadsheets and paper files. They need one place to follow every trip, from the first quote to the final payment.",
+    role: "Full stack developer: data model, Laravel business logic, React and TypeScript interface, roles and permissions, and the automated tests.",
+    points: [
+      "CRM, leads and quotes that turn into travel files",
+      "Bookings per service (flight, hotel, visa, transport, insurance) with supplier and margin",
+      "Group trips (Umrah, Hajj, tours) with travellers and their documents",
+      "Multi-currency finances, daily cash desk, invoicing and reports",
+      "Role-based permissions per agency and a full activity history",
+      "Installable phone app (PWA), ready to run as a multi-agency SaaS"
+    ],
+    challenge: "Keeping amounts, statuses and permissions consistent for each agency, while preparing the move to a SaaS shared by several agencies.",
+    solution: "Every record is isolated per agency, business rules live in small dedicated classes, amounts are kept in their own currency then converted, and automated tests cover each module.",
+    result: "One platform where an agency follows every client, trip and payment, ready to serve several agencies with a monthly subscription.",
+    tags: ["Laravel 12", "React 19 + TypeScript", "MySQL", "Inertia", "Tailwind CSS"],
+    links: [],
+    shots: []
+  },
+  {
     group: "free",
     name: "GlowSkin",
     kind: "Shopify store · Skincare",
