@@ -100,7 +100,6 @@ const PROJECTS = [
       ["travelflow/tf-rapports", "Reports: filters, margin, sales by trip type, PDF and Excel export"],
       ["travelflow/tf-facturation", "Invoicing: invoices, payment receipts and credit notes"]
     ]
-    ]
   },
   {
     group: "free",
