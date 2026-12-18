@@ -495,3 +495,7 @@ body::before, body::after { will-change: transform; }
 
 /* text effects: after they have played, the letters and words are plain text again */
 .tx-done .ch, .tx-done .wx { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
+
+/* personal profile: round photo + name */
+.profile .me { display: block; width: 190px; height: 190px; margin: 0 auto 6px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; border: 3px solid var(--lime); box-shadow: 0 20px 50px rgba(0, 0, 0, .5); }
+.p-info .p-name { font-size: 1.7rem; font-weight: 800; letter-spacing: -.02em; }

@@ -1,10 +1,10 @@
 /* ---------- content you can edit ---------- */
 // Fill these in and the icons/buttons appear automatically. Empty = hidden.
 const LINKS = {
-  github: "",
-  linkedin: "",  // e.g. "https://www.linkedin.com/in/your-name"
-  fiverr: "https://www.fiverr.com/realswimo",
-  email: "co.easier54@gmail.com"
+  github: "https://github.com/mohamedlghazi",
+  linkedin: "https://www.linkedin.com/in/mohamed-lghazi/",
+  fiverr: "",
+  email: "mohamedlghazi54@gmail.com"
 };
 
 // Contact form. Messages go straight to the inbox through Web3Forms (the address is kept on their side, not in this page).
@@ -91,7 +91,7 @@ const PROJECTS = [
     group: "free",
     name: "GlowSkin",
     kind: "Shopify store · Skincare",
-    status: "Freelance project",
+    status: "Shopify store",
     short: "Shopify skincare store with bundles, a subscription option and a smooth checkout.",
     summary: "A Shopify store for a skincare brand: a polished storefront, detailed product pages, bundles, a subscription option and a smooth checkout flow.",
     card: "assets/glowskin/01-home.jpg",
@@ -120,7 +120,7 @@ const PROJECTS = [
     group: "free",
     name: "UrbanWear",
     kind: "Shopify store · Streetwear",
-    status: "Freelance project",
+    status: "Shopify store",
     short: "Dark, bold streetwear store with quick-add, promo codes and a one-screen cash-on-delivery checkout.",
     summary: "A Shopify store for a streetwear brand: a dark, high-contrast storefront, a 22-piece catalogue, quick-add by size and a fast checkout with cash on delivery.",
     card: "assets/urbanwear/01-home.jpg",
@@ -360,7 +360,7 @@ form.addEventListener("submit", async (e) => {
   if (form.elements.company.value) return; // honeypot: bots only
   const data = { name: fields.name.el.value.trim(), email: fields.email.el.value.trim(), type: form.elements.type.value, message: fields.message.el.value.trim() };
   const NL = String.fromCharCode(10);
-  const subject = `Portfolio contact from ${data.name}${data.type ? " · " + data.type : ""}`;
+  const subject = `Portfolio message from ${data.name}${data.type ? " · " + data.type : ""}`;
   const body = data.message + NL + NL + "— " + data.name + " (" + data.email + ")" + (data.type ? NL + "Project type: " + data.type : "");
   btn.disabled = true; btn.textContent = "Sending…";
   try {
