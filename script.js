@@ -94,7 +94,7 @@ const PROJECTS = [
     tags: ["Laravel 12", "React 19 + TypeScript", "MySQL", "Inertia", "Tailwind CSS"],
     links: [],
     shots: [
-      ["travelflow/tf-dashboard", "Dashboard: sales, active files, pending payments, monthly trend"],
+      ["travelflow/tf-dashboard", "Dashboard (this year): revenue by currency, active files, pending payments, monthly trend"],
       ["travelflow/tf-finances", "Finances: payments in and out, daily cash register"],
       ["travelflow/tf-reservations", "Bookings: every service with its own confirmation status"],
       ["travelflow/tf-rapports", "Reports: filters, margin, sales by trip type, PDF and Excel export"],
