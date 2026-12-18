@@ -94,10 +94,12 @@ const PROJECTS = [
     tags: ["Laravel 12", "React 19 + TypeScript", "MySQL", "Inertia", "Tailwind CSS"],
     links: [],
     shots: [
-      ["travelflow/travelflow-1-connexion", "Sign-in"],
-      ["travelflow/travelflow-2-dossiers", "Travel files"],
-      ["travelflow/travelflow-3-finances", "Finances"],
-      ["travelflow/travelflow-4-reservations", "Bookings"]
+      ["travelflow/tf-dashboard", "Dashboard: sales, active files, pending payments, monthly trend"],
+      ["travelflow/tf-finances", "Finances: payments in and out, daily cash register"],
+      ["travelflow/tf-reservations", "Bookings: every service with its own confirmation status"],
+      ["travelflow/tf-rapports", "Reports: filters, margin, sales by trip type, PDF and Excel export"],
+      ["travelflow/tf-facturation", "Invoicing: invoices, payment receipts and credit notes"]
+    ]
     ]
   },
   {
