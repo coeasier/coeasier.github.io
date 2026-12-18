@@ -35,7 +35,9 @@ const PROJECTS = [
     result: "Admins can lock or unlock the door, manage users and review the full access history with CSV export.",
     tags: ["Laravel", "React", "MySQL"],
     links: [],
-    shots: []
+    shots: [
+      ["smartlock/01-sign-in", "Sign-in page of the supervision app"]
+    ]
   },
   {
     group: "pro",
@@ -59,7 +61,13 @@ const PROJECTS = [
     result: "A single traceable process for requesting, validating, granting and reviewing access rights, with exports in CSV, Excel and PDF.",
     tags: ["Oracle APEX 24.2", "Oracle DB 21c", "PL/SQL", "RBAC"],
     links: [],
-    shots: []
+    shots: [
+      ["apex/00-login", "Secure sign-in"],
+      ["apex/srm-1-dashboard", "Dashboard"],
+      ["apex/srm-2-demandes", "Access requests list"],
+      ["apex/srm-3-creation-demande", "Creating a request"],
+      ["apex/srm-4-campagnes-revue", "Review campaigns"]
+    ]
   },
   {
     group: "pro",
@@ -85,7 +93,12 @@ const PROJECTS = [
     result: "One platform where an agency follows every client, trip and payment, ready to serve several agencies with a monthly subscription.",
     tags: ["Laravel 12", "React 19 + TypeScript", "MySQL", "Inertia", "Tailwind CSS"],
     links: [],
-    shots: []
+    shots: [
+      ["travelflow/travelflow-1-connexion", "Sign-in"],
+      ["travelflow/travelflow-2-dossiers", "Travel files"],
+      ["travelflow/travelflow-3-finances", "Finances"],
+      ["travelflow/travelflow-4-reservations", "Bookings"]
+    ]
   },
   {
     group: "free",
@@ -222,7 +235,13 @@ function renderDetail(i) {
   const p = PROJECTS[i];
   const links = (p.links || []).map((l) => `<a class="btn line small" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("");
   const shotBtn = p.shots.length ? `<button class="btn solid small" type="button" data-open="${i}">View ${p.shots.length} screenshots</button>` : "";
-  const media = "";
+  const media = p.shots.length ? `
+      <div class="pd-strip">
+        <div class="strip-track" id="stripTrack" tabindex="0" aria-label="${esc(p.name)} screenshots">
+          ${p.shots.map(([f, c], k) => `<figure class="strip-item" data-open="${i}" data-at="${k}"><img src="assets/${f}.jpg" alt="${esc(p.name)}: ${esc(c)}" loading="lazy" decoding="async"><figcaption>${esc(c)}</figcaption></figure>`).join("")}
+        </div>
+        ${p.shots.length > 1 ? `<button class="strip-btn prev" type="button" data-strip="-1" aria-label="Previous screenshot">‹</button><button class="strip-btn next" type="button" data-strip="1" aria-label="Next screenshot">›</button>` : ""}
+      </div>` : "";
   pdInner.innerHTML = `
     <div class="pd-card">
       ${media}
@@ -283,6 +302,8 @@ function closeDetails() {
   if (btn) { btn.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" }); btn.focus({ preventScroll: true }); }
 }
 document.addEventListener("click", (e) => {
+  const sb = e.target.closest("[data-strip]");
+  if (sb) { const t = $("#stripTrack"); t.scrollBy({ left: +sb.dataset.strip * t.clientWidth, behavior: reduceMotion ? "auto" : "smooth" }); return; }
   const d = e.target.closest("[data-details]");
   if (d) { openDetails(+d.dataset.details); return; }
   if (e.target.closest("#pdClose")) closeDetails();
